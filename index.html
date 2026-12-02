@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Comercializadora Milante</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="icon" type="image/x-icon" href="img/favicon.ico">
+
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <!-- Animate -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">
+                <img src="img/logo.png" height="180" class="me-2">
+            </a>
+
+            <div class="ms-auto">
+                <button class="btn btn-light position-relative" data-bs-toggle="offcanvas" data-bs-target="#carrito">
+                    <i class="bi bi-cart3"></i>
+                    <span class="badge bg-danger position-absolute top-0 start-100 translate-middle"
+                        id="contadorCarrito">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero-milante text-white text-center py-5">
+        <div class="container">
+            <h1 class="fw-bold animate__animated animate__fadeInDown">
+                Todo lo que necesitas en un solo lugar
+            </h1>
+            <p class="animate__animated animate__fadeInUp">
+                Electrónica, oficina, hogar y soluciones empresariales
+            </p>
+        </div>
+    </section>
+
+    <section class="py-3 bg-light">
+        <div class="container">
+            <input type="text" class="form-control" placeholder="Buscar producto..."
+                onkeyup="buscarProducto(this.value)">
+        </div>
+    </section>
+
+
+    <!-- SOBRE NOSOTROS -->
+    <section class="py-5 bg-light">
+        <div class="container text-center">
+            <h2 class="mb-3">Sobre Comercializadora Milante</h2>
+            <p class="col-md-8 mx-auto">
+                En Milante nos especializamos en la comercialización de productos tecnológicos,
+                artículos para oficina y soluciones empresariales.
+                Nuestro compromiso es ofrecer calidad, precios competitivos y atención personalizada.
+            </p>
+        </div>
+    </section>
+
+    <!-- FILTROS -->
+    <section class="py-3">
+        <div class="container text-center">
+            <button class="btn btn-outline-milante m-1" onclick="filtrarCategoria('Todos')">Todos</button>
+            <button class="btn btn-outline-milante m-1" onclick="filtrarCategoria('Tecnología')">Tecnología</button>
+            <button class="btn btn-outline-milante m-1" onclick="filtrarCategoria('Oficina')">Oficina</button>
+            <button class="btn btn-outline-milante m-1" onclick="filtrarCategoria('Hogar')">Hogar</button>
+        </div>
+    </section>
+
+    <!-- PRODUCTOS -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row" id="listaProductos"></div>
+        </div>
+    </section>
+
+    <!-- CARRITO -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="carrito">
+        <div class="offcanvas-header">
+            <h5>Carrito</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body">
+            <div id="itemsCarrito"></div>
+            <hr>
+            <h5>Total: $<span id="totalCarrito">0</span></h5>
+            <button class="btn btn-milante w-100 mt-3" onclick="abrirCheckout()">
+                Finalizar Compra
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL CHECKOUT -->
+    <div class="modal fade" id="modalCheckout">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content p-4 text-center">
+                <h4>Compra Simulada ✅</h4>
+                <p>Gracias por tu compra. Nuestro equipo se pondrá en contacto contigo.</p>
+                <button class="btn btn-milante" data-bs-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center py-3 bg-dark text-white">
+        © 2026 Comercializadora Milante | Calidad y confianza
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+
+
+    <a href="https://wa.me/521XXXXXXXXXX?text=Hola%20quiero%20información%20sobre%20productos%20Milante"
+        class="whatsapp-float" target="_blank">
+        <i class="bi bi-whatsapp"></i>
+    </a>
+
+
+</body>
+
+</html>
