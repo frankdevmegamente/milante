@@ -1,483 +1,717 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-
-<head>
-    <meta charset="UTF-8">
+  <head>
+    <meta charset="UTF-8" />
     <title>Milante — Tecnología para vivir mejor</title>
-    <meta name="description"
-        content="Milante, concept store de tecnología, oficina y hogar. Productos que mejoran tu día a día.">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#fcfdfd">
+    <meta
+      name="description"
+      content="Milante, concept store de tecnología, oficina y hogar. Productos que mejoran tu día a día."
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fcfdfd" />
 
-    <link rel="icon" type="image/x-icon" href="img/favicon.ico">
+    <link rel="icon" type="image/x-icon" href="img/favicon.ico" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-        href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Manrope:wght@400..800&display=swap"
-        rel="stylesheet">
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Manrope:wght@400..800&display=swap"
+      rel="stylesheet"
+    />
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-    <link rel="stylesheet" href="css/styles.css">
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
 
     <script>
-        (function () {
-            document.documentElement.classList.add("js");
-            try {
-                var oscuro = localStorage.getItem("milante-theme") === "dark";
-                if (oscuro) {
-                    document.documentElement.classList.add("dark");
-                    var meta = document.querySelector('meta[name="theme-color"]');
-                    if (meta) meta.setAttribute("content", "#121d1e");
-                }
-            } catch (error) { }
-        })();
+      (function () {
+        document.documentElement.classList.add("js");
+        try {
+          var oscuro = localStorage.getItem("milante-theme") === "dark";
+          if (oscuro) {
+            document.documentElement.classList.add("dark");
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute("content", "#121d1e");
+          }
+        } catch (error) {}
+      })();
     </script>
-</head>
+  </head>
 
-<body>
+  <body>
     <a class="skip-link" href="#main">Saltar al contenido</a>
 
     <header class="site-header">
-        <div class="page-width header-main">
-            <button class="icon-button menu-toggle" type="button" aria-label="Abrir menú"
-                data-bs-toggle="offcanvas" data-bs-target="#menuMovil" aria-controls="menuMovil">
-                <i class="bi bi-list" aria-hidden="true"></i>
-            </button>
+      <div class="page-width header-main">
+        <button
+          class="icon-button menu-toggle"
+          type="button"
+          aria-label="Abrir menú"
+          data-bs-toggle="offcanvas"
+          data-bs-target="#menuMovil"
+          aria-controls="menuMovil"
+        >
+          <i class="bi bi-list" aria-hidden="true"></i>
+        </button>
 
-            <a class="logo" href="index.html" aria-label="Milante, inicio">
-                <img src="img/logo-milante.png" alt="Milante">
-            </a>
+        <a class="logo" href="index.html" aria-label="Milante, inicio">
+          <img src="img/logo-milante.png" alt="Milante" />
+        </a>
 
-            <form class="search" id="searchForm" role="search">
-                <i class="bi bi-search" aria-hidden="true"></i>
-                <label class="sr-only" for="buscador">Buscar productos</label>
-                <input type="search" id="buscador" name="q" placeholder="¿Qué mejorará tu día hoy?" autocomplete="off">
-                <span class="search-hint">Explora algo nuevo</span>
-            </form>
-
-            <div class="header-actions">
-                <button class="icon-button" id="themeToggle" type="button" aria-label="Activar modo oscuro">
-                    <i class="bi bi-moon" aria-hidden="true"></i>
-                </button>
-                <span class="header-divider" aria-hidden="true"></span>
-                <button class="action-button favorites-action" id="favoritosBtn" type="button"
-                    aria-label="Ver favoritos" aria-pressed="false">
-                    <i class="bi bi-heart" aria-hidden="true"></i>
-                    <span class="action-label">Favoritos</span>
-                    <span class="action-count" id="favoritosCount" hidden>0</span>
-                </button>
-                <button class="action-button" type="button" data-bs-toggle="offcanvas" data-bs-target="#bolsa"
-                    aria-controls="bolsa" aria-label="Mi bolsa, 0 artículos">
-                    <i class="bi bi-bag" aria-hidden="true"></i>
-                    <span class="action-label">Mi bolsa</span>
-                    <span class="count-badge" id="contadorCarrito">0</span>
-                </button>
-            </div>
+        <div class="header-actions">
+          <button
+            class="icon-button"
+            id="themeToggle"
+            type="button"
+            aria-label="Activar modo oscuro"
+          >
+            <i class="bi bi-moon" aria-hidden="true"></i>
+          </button>
+          <span class="header-divider" aria-hidden="true"></span>
+          <button
+            class="action-button favorites-action"
+            id="favoritosBtn"
+            type="button"
+            aria-label="Ver favoritos"
+            aria-pressed="false"
+          >
+            <i class="bi bi-heart" aria-hidden="true"></i>
+            <span class="action-label">Favoritos</span>
+            <span class="action-count" id="favoritosCount" hidden>0</span>
+          </button>
+          <button
+            class="action-button"
+            type="button"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#bolsa"
+            aria-controls="bolsa"
+            aria-label="Mi bolsa, 0 artículos"
+          >
+            <i class="bi bi-bag" aria-hidden="true"></i>
+            <span class="action-label">Mi bolsa</span>
+            <span class="count-badge" id="contadorCarrito">0</span>
+          </button>
         </div>
+      </div>
 
-        <nav class="main-nav" aria-label="Categorías">
-            <div class="page-width nav-inner">
-                <ul class="nav-list">
-                    <li><button class="nav-link is-active" type="button" data-filter="todos">Explorar todo</button>
-                    </li>
-                    <li><button class="nav-link" type="button" data-filter="Tecnología">Tecnología</button></li>
-                    <li><button class="nav-link" type="button" data-filter="Oficina">Oficina</button></li>
-                    <li><button class="nav-link" type="button" data-filter="Hogar">Hogar</button></li>
-                    <li>
-                        <button class="nav-link nav-offers" type="button" data-filter="ofertas">
-                            Ofertas <span class="hot-badge">HOT</span>
-                        </button>
-                    </li>
-                </ul>
-                <span class="nav-note"><span class="dot" aria-hidden="true"></span>Tecnología con buena energía</span>
-            </div>
-        </nav>
+      <nav class="main-nav" aria-label="Categorías">
+        <div class="page-width nav-inner">
+          <ul class="nav-list">
+            <li>
+              <button
+                class="nav-link is-active"
+                type="button"
+                data-filter="todos"
+              >
+                Explorar todo
+              </button>
+            </li>
+            <li>
+              <button class="nav-link" type="button" data-filter="Tecnología">
+                Tecnología
+              </button>
+            </li>
+            <li>
+              <button class="nav-link" type="button" data-filter="Oficina">
+                Oficina
+              </button>
+            </li>
+            <li>
+              <button class="nav-link" type="button" data-filter="Hogar">
+                Hogar
+              </button>
+            </li>
+            <li>
+              <button
+                class="nav-link nav-offers"
+                type="button"
+                data-filter="ofertas"
+              >
+                Ofertas <span class="hot-badge">HOT</span>
+              </button>
+            </li>
+          </ul>
+          <span class="nav-note"
+            ><span class="dot" aria-hidden="true"></span>Tecnología con buena
+            energía</span
+          >
+        </div>
+      </nav>
     </header>
 
     <main id="main">
-        <section class="hero" aria-label="Productos destacados">
-            <div class="page-width">
-                <div class="hero-card" id="heroCard">
-                    <article class="hero-slide is-active" data-slide="0" aria-hidden="false">
-                        <div class="hero-copy">
-                            <p class="hero-eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Menos rutina.
-                                Más posibilidades.</p>
-                            <h1>Tu día a día.<br><span class="accent">En otro nivel.</span></h1>
-                            <p class="hero-text">Tecnología que encaja contigo, no al revés.<br>Descubre esos
-                                dispositivos que lo cambian todo.</p>
-                            <button class="btn-primary hero-cta" type="button" data-hero-filter="todos">
-                                Descubre tu próximo favorito <i class="bi bi-arrow-right" aria-hidden="true"></i>
-                            </button>
-                        </div>
+      <section class="hero" aria-label="Productos destacados">
+        <div class="page-width">
+          <div class="hero-card" id="heroCard">
+            <article
+              class="hero-slide is-active"
+              data-slide="0"
+              aria-hidden="false"
+            >
+              <div class="hero-copy">
+                <p class="hero-eyebrow">
+                  <span class="eyebrow-dot" aria-hidden="true"></span>Menos
+                  rutina. Más posibilidades.
+                </p>
+                <h1>
+                  Tu día a día.<br /><span class="accent">En otro nivel.</span>
+                </h1>
+                <p class="hero-text">
+                  Tecnología que encaja contigo, no al revés.<br />Descubre esos
+                  dispositivos que lo cambian todo.
+                </p>
+                <button
+                  class="btn-primary hero-cta"
+                  type="button"
+                  data-hero-filter="todos"
+                >
+                  Descubre tu próximo favorito
+                  <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </button>
+              </div>
 
-                        <div class="hero-art" aria-hidden="true">
-                            <span class="hero-big-text">Tu día. Tus reglas.</span>
-                            <span class="orbit orbit-two"></span>
-                            <span class="orbit orbit-one"></span>
-                            <span class="hero-product-shadow"></span>
-                            <img class="hero-product-img" src="img/img9.jpg" alt="">
-                            <div class="hero-float-card">
-                                <div class="float-top">
-                                    <span class="pulse-dot"></span>
-                                    <span>Tu ritmo.<br>Sin límites.</span>
-                                </div>
-                                <i class="bi bi-smartwatch"></i>
-                            </div>
-                            <span class="hero-vertical">SELECCIONADO PARA TI — MILANTE®</span>
-                        </div>
-
-                        <button class="hero-product-card" type="button" data-product-open="9">
-                            <span>
-                                <span class="hero-product-kicker">TU DÍA, MÁS LISTO</span>
-                                <strong>Smartwatch Deportivo</strong>
-                                <span class="hero-product-price">Desde $3,200</span>
-                            </span>
-                            <span class="round-button"><i class="bi bi-arrow-right" aria-hidden="true"></i></span>
-                        </button>
-                    </article>
-
-                    <article class="hero-slide" data-slide="1" aria-hidden="true">
-                        <div class="hero-copy">
-                            <p class="hero-eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Menos rutina.
-                                Más posibilidades.</p>
-                            <h1>Dale al play.<br><span class="accent">A tu manera.</span></h1>
-                            <p class="hero-text">Tu setup, tus reglas.<br>Encuentra el equipo que acompaña cada
-                                partida.</p>
-                            <button class="btn-primary hero-cta" type="button" data-hero-filter="Tecnología">
-                                Explora tecnología <i class="bi bi-arrow-right" aria-hidden="true"></i>
-                            </button>
-                        </div>
-
-                        <div class="hero-art" aria-hidden="true">
-                            <span class="hero-big-text">Play on. World off.</span>
-                            <span class="orbit orbit-two"></span>
-                            <span class="orbit orbit-one"></span>
-                            <span class="hero-product-shadow"></span>
-                            <img class="hero-product-img" src="img/img5.jpg" alt="">
-                            <div class="hero-float-card">
-                                <div class="float-top">
-                                    <span class="pulse-dot"></span>
-                                    <span>Tu setup.<br>Sin límites.</span>
-                                </div>
-                                <i class="bi bi-keyboard"></i>
-                            </div>
-                            <span class="hero-vertical">SELECCIONADO PARA TI — MILANTE®</span>
-                        </div>
-
-                        <button class="hero-product-card" type="button" data-product-open="5">
-                            <span>
-                                <span class="hero-product-kicker">TU SETUP, TUS REGLAS</span>
-                                <strong>Teclado Mecánico RGB</strong>
-                                <span class="hero-product-price">Desde $1,800</span>
-                            </span>
-                            <span class="round-button"><i class="bi bi-arrow-right" aria-hidden="true"></i></span>
-                        </button>
-                    </article>
-
-                    <div class="hero-foot">
-                        <span class="hero-foot-note">BIENVENIDO A TU NUEVO DÍA A DÍA</span>
-                        <div class="hero-controls" role="group" aria-label="Control de diapositivas">
-                            <button class="slide-bar is-active" type="button" data-slide-to="0"
-                                aria-label="Ir a la diapositiva 1" aria-current="true"></button>
-                            <button class="slide-bar" type="button" data-slide-to="1"
-                                aria-label="Ir a la diapositiva 2" aria-current="false"></button>
-                            <span class="slide-counter" id="slideCounter">01 / 02</span>
-                        </div>
-                    </div>
+              <div class="hero-art" aria-hidden="true">
+                <span class="hero-big-text">Tu día. Tus reglas.</span>
+                <span class="orbit orbit-two"></span>
+                <span class="orbit orbit-one"></span>
+                <span class="hero-product-shadow"></span>
+                <img class="hero-product-img" src="img/img9.png" alt="" />
+                <div class="hero-float-card">
+                  <div class="float-top">
+                    <span class="pulse-dot"></span>
+                    <span>Tu ritmo.<br />Sin límites.</span>
+                  </div>
+                  <i class="bi bi-smartwatch"></i>
                 </div>
+                <span class="hero-vertical"
+                  >SELECCIONADO PARA TI — MILANTE®</span
+                >
+              </div>
+
+              <button
+                class="hero-product-card"
+                type="button"
+                data-product-open="9"
+              >
+                <span>
+                  <span class="hero-product-kicker">TU DÍA, MÁS LISTO</span>
+                  <strong>Smartwatch Deportivo</strong>
+                  <span class="hero-product-price">Desde $3,200</span>
+                </span>
+                <span class="round-button"
+                  ><i class="bi bi-arrow-right" aria-hidden="true"></i
+                ></span>
+              </button>
+            </article>
+
+            <article class="hero-slide" data-slide="1" aria-hidden="true">
+              <div class="hero-copy">
+                <p class="hero-eyebrow">
+                  <span class="eyebrow-dot" aria-hidden="true"></span>Menos
+                  rutina. Más posibilidades.
+                </p>
+                <h1>
+                  Dale al play.<br /><span class="accent">A tu manera.</span>
+                </h1>
+                <p class="hero-text">
+                  Tu setup, tus reglas.<br />Encuentra el equipo que acompaña
+                  cada partida.
+                </p>
+                <button
+                  class="btn-primary hero-cta"
+                  type="button"
+                  data-hero-filter="Tecnología"
+                >
+                  Explora tecnología
+                  <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </button>
+              </div>
+
+              <div class="hero-art" aria-hidden="true">
+                <span class="hero-big-text">Play on. World off.</span>
+                <span class="orbit orbit-two"></span>
+                <span class="orbit orbit-one"></span>
+                <span class="hero-product-shadow"></span>
+                <img class="hero-product-img" src="img/img5.png" alt="" />
+                <div class="hero-float-card">
+                  <div class="float-top">
+                    <span class="pulse-dot"></span>
+                    <span>Tu setup.<br />Sin límites.</span>
+                  </div>
+                  <i class="bi bi-keyboard"></i>
+                </div>
+                <span class="hero-vertical"
+                  >SELECCIONADO PARA TI — MILANTE®</span
+                >
+              </div>
+
+              <button
+                class="hero-product-card"
+                type="button"
+                data-product-open="5"
+              >
+                <span>
+                  <span class="hero-product-kicker">TU SETUP, TUS REGLAS</span>
+                  <strong>Teclado Mecánico RGB</strong>
+                  <span class="hero-product-price">Desde $1,800</span>
+                </span>
+                <span class="round-button"
+                  ><i class="bi bi-arrow-right" aria-hidden="true"></i
+                ></span>
+              </button>
+            </article>
+
+            <div class="hero-foot">
+              <span class="hero-foot-note"
+                >BIENVENIDO A TU NUEVO DÍA A DÍA</span
+              >
+              <div
+                class="hero-controls"
+                role="group"
+                aria-label="Control de diapositivas"
+              >
+                <button
+                  class="slide-bar is-active"
+                  type="button"
+                  data-slide-to="0"
+                  aria-label="Ir a la diapositiva 1"
+                  aria-current="true"
+                ></button>
+                <button
+                  class="slide-bar"
+                  type="button"
+                  data-slide-to="1"
+                  aria-label="Ir a la diapositiva 2"
+                  aria-current="false"
+                ></button>
+                <span class="slide-counter" id="slideCounter">01 / 02</span>
+              </div>
             </div>
-        </section>
+          </div>
+        </div>
+      </section>
 
-        <section class="categories reveal" aria-labelledby="categoriasTitulo">
-            <div class="page-width">
-                <div class="section-head">
-                    <div>
-                        <p class="eyebrow">CADA DÍA, A TU MANERA</p>
-                        <h2 id="categoriasTitulo">¿Cuál es tu próximo upgrade<span class="accent">?</span></h2>
-                    </div>
-                    <p class="section-note">Pequeños cambios. Grandes diferencias.</p>
-                </div>
-
-                <div class="category-grid">
-                    <button class="category-card is-active" type="button" data-filter="todos">
-                        <span class="category-icon"><i class="bi bi-grid" aria-hidden="true"></i></span>
-                        <span class="category-copy">
-                            <span class="category-title">Todo el universo</span>
-                            <span class="category-sub">Encuentra tu próximo favorito</span>
-                        </span>
-                        <i class="bi bi-arrow-right category-arrow" aria-hidden="true"></i>
-                    </button>
-                    <button class="category-card" type="button" data-filter="Tecnología">
-                        <span class="category-icon"><i class="bi bi-laptop" aria-hidden="true"></i></span>
-                        <span class="category-copy">
-                            <span class="category-title">Tecnología</span>
-                            <span class="category-sub">Potencia para cada día</span>
-                        </span>
-                        <i class="bi bi-arrow-right category-arrow" aria-hidden="true"></i>
-                    </button>
-                    <button class="category-card" type="button" data-filter="Oficina">
-                        <span class="category-icon"><i class="bi bi-briefcase" aria-hidden="true"></i></span>
-                        <span class="category-copy">
-                            <span class="category-title">Oficina</span>
-                            <span class="category-sub">Productividad sin fricción</span>
-                        </span>
-                        <i class="bi bi-arrow-right category-arrow" aria-hidden="true"></i>
-                    </button>
-                    <button class="category-card" type="button" data-filter="Hogar">
-                        <span class="category-icon"><i class="bi bi-house" aria-hidden="true"></i></span>
-                        <span class="category-copy">
-                            <span class="category-title">Hogar</span>
-                            <span class="category-sub">Pequeños grandes aliados</span>
-                        </span>
-                        <i class="bi bi-arrow-right category-arrow" aria-hidden="true"></i>
-                    </button>
-                    <button class="category-card" type="button" data-filter="ofertas">
-                        <span class="category-icon"><i class="bi bi-tag" aria-hidden="true"></i></span>
-                        <span class="category-copy">
-                            <span class="category-title">Ofertas</span>
-                            <span class="category-sub">Buena tecnología, mejor precio</span>
-                        </span>
-                        <i class="bi bi-arrow-right category-arrow" aria-hidden="true"></i>
-                    </button>
-                </div>
+      <section class="categories reveal" aria-labelledby="categoriasTitulo">
+        <div class="page-width">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">CADA DÍA, A TU MANERA</p>
+              <h2 id="categoriasTitulo">
+                ¿Cuál es tu próximo upgrade<span class="accent">?</span>
+              </h2>
             </div>
-        </section>
+            <p class="section-note">Pequeños cambios. Grandes diferencias.</p>
+          </div>
 
-        <section class="catalog reveal" id="catalogo" aria-labelledby="catalogTitulo">
-            <div class="page-width">
-                <div class="catalog-head">
-                    <div>
-                        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>BIEN ELEGIDOS. MUY QUERIDOS.
-                        </p>
-                        <h2 id="catalogTitulo">Hay favoritos. Y luego están estos.</h2>
-                    </div>
-                    <button class="link-arrow" type="button" id="resetCatalogo">
-                        Ver todos los productos <i class="bi bi-arrow-right" aria-hidden="true"></i>
-                    </button>
-                </div>
+          <div class="category-grid">
+            <button
+              class="category-card is-active"
+              type="button"
+              data-filter="todos"
+            >
+              <span class="category-icon"
+                ><i class="bi bi-grid" aria-hidden="true"></i
+              ></span>
+              <span class="category-copy">
+                <span class="category-title">Todo el universo</span>
+                <span class="category-sub">Encuentra tu próximo favorito</span>
+              </span>
+              <i
+                class="bi bi-arrow-right category-arrow"
+                aria-hidden="true"
+              ></i>
+            </button>
+            <button
+              class="category-card"
+              type="button"
+              data-filter="Tecnología"
+            >
+              <span class="category-icon"
+                ><i class="bi bi-laptop" aria-hidden="true"></i
+              ></span>
+              <span class="category-copy">
+                <span class="category-title">Tecnología</span>
+                <span class="category-sub">Potencia para cada día</span>
+              </span>
+              <i
+                class="bi bi-arrow-right category-arrow"
+                aria-hidden="true"
+              ></i>
+            </button>
+            <button class="category-card" type="button" data-filter="Oficina">
+              <span class="category-icon"
+                ><i class="bi bi-briefcase" aria-hidden="true"></i
+              ></span>
+              <span class="category-copy">
+                <span class="category-title">Oficina</span>
+                <span class="category-sub">Productividad sin fricción</span>
+              </span>
+              <i
+                class="bi bi-arrow-right category-arrow"
+                aria-hidden="true"
+              ></i>
+            </button>
+            <button class="category-card" type="button" data-filter="Hogar">
+              <span class="category-icon"
+                ><i class="bi bi-house" aria-hidden="true"></i
+              ></span>
+              <span class="category-copy">
+                <span class="category-title">Hogar</span>
+                <span class="category-sub">Pequeños grandes aliados</span>
+              </span>
+              <i
+                class="bi bi-arrow-right category-arrow"
+                aria-hidden="true"
+              ></i>
+            </button>
+            <button class="category-card" type="button" data-filter="ofertas">
+              <span class="category-icon"
+                ><i class="bi bi-tag" aria-hidden="true"></i
+              ></span>
+              <span class="category-copy">
+                <span class="category-title">Ofertas</span>
+                <span class="category-sub">Buena tecnología, mejor precio</span>
+              </span>
+              <i
+                class="bi bi-arrow-right category-arrow"
+                aria-hidden="true"
+              ></i>
+            </button>
+          </div>
+        </div>
+      </section>
 
-                <div class="catalog-toolbar">
-                    <div class="filter-tabs" role="group" aria-label="Filtrar productos">
-                        <button class="filter-tab is-active" type="button" data-filter="todos"
-                            aria-pressed="true">Para ti</button>
-                        <button class="filter-tab" type="button" data-filter="Tecnología"
-                            aria-pressed="false">Tecnología</button>
-                        <button class="filter-tab" type="button" data-filter="Oficina"
-                            aria-pressed="false">Oficina</button>
-                        <button class="filter-tab" type="button" data-filter="Hogar"
-                            aria-pressed="false">Hogar</button>
-                        <button class="filter-tab" type="button" data-filter="ofertas"
-                            aria-pressed="false">Ofertas</button>
-                    </div>
-
-                    <label class="sort-control" for="ordenProductos">
-                        <span>Ordenar:</span>
-                        <select id="ordenProductos">
-                            <option value="populares">Más populares</option>
-                            <option value="precio-asc">Menor precio</option>
-                            <option value="precio-desc">Mayor precio</option>
-                        </select>
-                        <i class="bi bi-chevron-down" aria-hidden="true"></i>
-                    </label>
-                </div>
-
-                <div class="product-grid" id="listaProductos"></div>
-
-                <div class="catalog-empty" id="catalogoVacio" hidden></div>
-
-                <div class="catalog-foot" id="catalogFoot">
-                    <span>Una selección pequeña. Un mundo de posibilidades.</span>
-                    <i class="bi bi-stars" aria-hidden="true"></i>
-                    <span>Solo tecnología que merece la pena.</span>
-                </div>
+      <section
+        class="catalog reveal"
+        id="catalogo"
+        aria-labelledby="catalogTitulo"
+      >
+        <div class="page-width">
+          <div class="catalog-head">
+            <div>
+              <p class="eyebrow">
+                <span class="dot" aria-hidden="true"></span>BIEN ELEGIDOS. MUY
+                QUERIDOS.
+              </p>
+              <h2 id="catalogTitulo">Hay favoritos. Y luego están estos.</h2>
             </div>
-        </section>
+            <button class="link-arrow" type="button" id="resetCatalogo">
+              Ver todos los productos
+              <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
 
-        <section class="editorial reveal" aria-label="Inspiración Milante">
-            <div class="page-width editorial-grid">
-                <a class="editorial-card dark" href="#catalogo" data-filter="Tecnología">
-                    <div class="editorial-visual" aria-hidden="true">
-                        <img src="img/img5.jpg" alt="" loading="lazy">
-                    </div>
-                    <div class="editorial-content">
-                        <p class="editorial-eyebrow">TU SETUP, TUS REGLAS</p>
-                        <h2>No es solo jugar.<br>Es tu universo.</h2>
-                        <span class="editorial-link">Entra en la zona tech <i class="bi bi-arrow-right"
-                                aria-hidden="true"></i></span>
-                    </div>
-                    <span class="editorial-number">01 / TECNOLOGÍA</span>
-                </a>
-
-                <a class="editorial-card light" href="#catalogo" data-filter="Hogar">
-                    <div class="editorial-circle" aria-hidden="true">
-                        <i class="bi bi-house"></i>
-                    </div>
-                    <div class="editorial-content">
-                        <p class="editorial-eyebrow">MENOS TAREAS. MÁS VIDA.</p>
-                        <h2>Tu hogar también<br>merece un upgrade.</h2>
-                        <span class="editorial-link">Descubre hogar <i class="bi bi-arrow-right"
-                                aria-hidden="true"></i></span>
-                    </div>
-                    <span class="editorial-number">02 / HOGAR</span>
-                </a>
+          <div class="catalog-toolbar">
+            <div
+              class="filter-tabs"
+              role="group"
+              aria-label="Filtrar productos"
+            >
+              <button
+                class="filter-tab is-active"
+                type="button"
+                data-filter="todos"
+                aria-pressed="true"
+              >
+                Para ti
+              </button>
+              <button
+                class="filter-tab"
+                type="button"
+                data-filter="Tecnología"
+                aria-pressed="false"
+              >
+                Tecnología
+              </button>
+              <button
+                class="filter-tab"
+                type="button"
+                data-filter="Oficina"
+                aria-pressed="false"
+              >
+                Oficina
+              </button>
+              <button
+                class="filter-tab"
+                type="button"
+                data-filter="Hogar"
+                aria-pressed="false"
+              >
+                Hogar
+              </button>
+              <button
+                class="filter-tab"
+                type="button"
+                data-filter="ofertas"
+                aria-pressed="false"
+              >
+                Ofertas
+              </button>
             </div>
-        </section>
 
-        <section class="newsletter reveal" aria-labelledby="newsletterTitulo">
-            <div class="page-width newsletter-inner">
-                <div class="newsletter-copy">
-                    <span class="newsletter-star" aria-hidden="true">✳</span>
-                    <p class="newsletter-eyebrow">COSAS BUENAS, SIN RUIDO.</p>
-                    <h2 id="newsletterTitulo">Nos vemos en tu bandeja.</h2>
-                    <p>Novedades, inspiración y alguna que otra buena oferta. Nada más.</p>
-                </div>
+            <label class="sort-control" for="ordenProductos">
+              <span>Ordenar:</span>
+              <select id="ordenProductos">
+                <option value="populares">Más populares</option>
+                <option value="precio-asc">Menor precio</option>
+                <option value="precio-desc">Mayor precio</option>
+              </select>
+              <i class="bi bi-chevron-down" aria-hidden="true"></i>
+            </label>
+          </div>
 
-                <form class="newsletter-form" id="newsletterForm" novalidate>
-                    <div class="newsletter-field">
-                        <label class="sr-only" for="newsletterEmail">Tu email</label>
-                        <input type="email" id="newsletterEmail" placeholder="Tu email, por aquí" required>
-                        <button type="submit" aria-label="Suscribirme a la newsletter">
-                            <i class="bi bi-arrow-right" aria-hidden="true"></i>
-                        </button>
-                    </div>
-                    <p class="newsletter-micro" id="newsletterMicro" aria-live="polite">Sin spam. Sin compromisos. Con
-                        buena energía.</p>
-                </form>
+          <div class="product-grid" id="listaProductos"></div>
+
+          <div class="catalog-empty" id="catalogoVacio" hidden></div>
+
+          <div class="catalog-foot" id="catalogFoot">
+            <span>Una selección pequeña. Un mundo de posibilidades.</span>
+            <i class="bi bi-stars" aria-hidden="true"></i>
+            <span>Solo tecnología que merece la pena.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="editorial reveal" aria-label="Inspiración Milante">
+        <div class="page-width editorial-grid">
+          <a
+            class="editorial-card dark"
+            href="#catalogo"
+            data-filter="Tecnología"
+          >
+            <div class="editorial-visual" aria-hidden="true">
+              <img src="img/img5.png" alt="" loading="lazy" />
             </div>
-        </section>
+            <div class="editorial-content">
+              <p class="editorial-eyebrow">TU SETUP, TUS REGLAS</p>
+              <h2>No es solo jugar.<br />Es tu universo.</h2>
+              <span class="editorial-link"
+                >Entra en la zona tech
+                <i class="bi bi-arrow-right" aria-hidden="true"></i
+              ></span>
+            </div>
+            <span class="editorial-number">01 / TECNOLOGÍA</span>
+          </a>
+
+          <a class="editorial-card light" href="#catalogo" data-filter="Hogar">
+            <div class="editorial-circle" aria-hidden="true">
+              <i class="bi bi-house"></i>
+            </div>
+            <div class="editorial-content">
+              <p class="editorial-eyebrow">MENOS TAREAS. MÁS VIDA.</p>
+              <h2>Tu hogar también<br />merece un upgrade.</h2>
+              <span class="editorial-link"
+                >Descubre hogar
+                <i class="bi bi-arrow-right" aria-hidden="true"></i
+              ></span>
+            </div>
+            <span class="editorial-number">02 / HOGAR</span>
+          </a>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer">
-        <div class="page-width footer-grid">
-            <div class="footer-brand">
-                <a class="logo" href="index.html" aria-label="Milante, inicio">
-                    <img src="img/logo-milante.png" alt="Milante">
-                </a>
-                <p>Tecnología para vivir mejor.<br>Así de simple.</p>
-            </div>
-
-            <div class="footer-col">
-                <h3>Explora Milante</h3>
-                <ul>
-                    <li><button type="button" data-filter="Tecnología">Tecnología</button></li>
-                    <li><button type="button" data-filter="Oficina">Oficina</button></li>
-                    <li><button type="button" data-filter="Hogar">Hogar</button></li>
-                    <li><button type="button" data-filter="ofertas">Ofertas</button></li>
-                </ul>
-            </div>
-
-            <div class="footer-col">
-                <h3>Siempre contigo</h3>
-                <ul>
-                    <li><a href="#catalogo">Envíos y entregas</a></li>
-                    <li><a href="https://wa.me/521XXXXXXXXXX" target="_blank" rel="noopener">Hablemos</a></li>
-                </ul>
-            </div>
-
-            <div class="footer-manifesto">
-                <span class="dot" aria-hidden="true"></span>
-                <span>Menos de lo mismo.<br><span>Más de lo que va contigo.</span></span>
-            </div>
+      <div class="page-width footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="index.html" aria-label="Milante, inicio">
+            <img src="img/logo-milante.png" alt="Milante" />
+          </a>
+          <p>Tecnología para vivir mejor.</p>
         </div>
 
-        <div class="page-width footer-bottom">
-            <span>© <span id="footerYear">2026</span> Milante. Buena tecnología, buena energía.</span>
-            <span>Concept store · Experiencia de demostración</span>
-            <span class="payments">VISA mastercard PayPal</span>
+        <div class="footer-col">
+          <h3>Explora Milante</h3>
+          <ul>
+            <li>
+              <button type="button" data-filter="Tecnología">Tecnología</button>
+            </li>
+            <li>
+              <button type="button" data-filter="Oficina">Oficina</button>
+            </li>
+            <li><button type="button" data-filter="Hogar">Hogar</button></li>
+            <li>
+              <button type="button" data-filter="ofertas">Ofertas</button>
+            </li>
+          </ul>
         </div>
+
+        <div class="footer-col">
+          <h3>Siempre contigo</h3>
+          <ul>
+            <li><a href="#catalogo">Envíos y entregas</a></li>
+            <li>
+              <a
+                href="https://wa.me/521XXXXXXXXXX"
+                target="_blank"
+                rel="noopener"
+                >Hablemos</a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <div class="footer-manifesto">
+          <span class="dot" aria-hidden="true"></span>
+          <span
+            >Menos de lo mismo.<br /><span
+              >Más de lo que va contigo.</span
+            ></span
+          >
+        </div>
+      </div>
     </footer>
 
-    <div class="toast-message" id="toast" role="status" aria-live="polite" aria-atomic="true">
-        <span class="toast-icon" aria-hidden="true"><i class="bi bi-check-lg"></i></span>
-        <span id="toastText"></span>
-        <button type="button" id="toastClose" aria-label="Cerrar aviso"><i class="bi bi-x-lg"
-                aria-hidden="true"></i></button>
+    <div
+      class="toast-message"
+      id="toast"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+    >
+      <span class="toast-icon" aria-hidden="true"
+        ><i class="bi bi-check-lg"></i
+      ></span>
+      <span id="toastText"></span>
+      <button type="button" id="toastClose" aria-label="Cerrar aviso">
+        <i class="bi bi-x-lg" aria-hidden="true"></i>
+      </button>
     </div>
 
-    <div class="offcanvas offcanvas-start mobile-menu" tabindex="-1" id="menuMovil"
-        aria-labelledby="menuMovilTitulo">
-        <div class="offcanvas-header">
-            <a class="logo" href="index.html" aria-label="Milante, inicio">
-                <img src="img/logo-milante.png" alt="Milante">
-            </a>
-            <button type="button" class="icon-button" data-bs-dismiss="offcanvas" aria-label="Cerrar menú">
-                <i class="bi bi-x-lg" aria-hidden="true"></i>
-            </button>
-        </div>
-        <div class="offcanvas-body">
-            <h2 class="sr-only" id="menuMovilTitulo">Menú de categorías</h2>
-            <button class="mobile-category" type="button" data-filter="todos">
-                <i class="bi bi-grid" aria-hidden="true"></i><span>Todo el universo</span><i
-                    class="bi bi-chevron-right" aria-hidden="true"></i>
-            </button>
-            <button class="mobile-category" type="button" data-filter="Tecnología">
-                <i class="bi bi-laptop" aria-hidden="true"></i><span>Tecnología</span><i class="bi bi-chevron-right"
-                    aria-hidden="true"></i>
-            </button>
-            <button class="mobile-category" type="button" data-filter="Oficina">
-                <i class="bi bi-briefcase" aria-hidden="true"></i><span>Oficina</span><i class="bi bi-chevron-right"
-                    aria-hidden="true"></i>
-            </button>
-            <button class="mobile-category" type="button" data-filter="Hogar">
-                <i class="bi bi-house" aria-hidden="true"></i><span>Hogar</span><i class="bi bi-chevron-right"
-                    aria-hidden="true"></i>
-            </button>
-            <button class="mobile-category" type="button" data-filter="ofertas">
-                <i class="bi bi-tag" aria-hidden="true"></i><span>Ofertas</span><i class="bi bi-chevron-right"
-                    aria-hidden="true"></i>
-            </button>
-            <button class="mobile-category" type="button" data-filter="favoritos">
-                <i class="bi bi-heart" aria-hidden="true"></i><span>Mis favoritos</span><i
-                    class="bi bi-chevron-right" aria-hidden="true"></i>
-            </button>
-        </div>
+    <div
+      class="offcanvas offcanvas-start mobile-menu"
+      tabindex="-1"
+      id="menuMovil"
+      aria-labelledby="menuMovilTitulo"
+    >
+      <div class="offcanvas-header">
+        <a class="logo" href="index.html" aria-label="Milante, inicio">
+          <img src="img/logo-milante.png" alt="Milante" />
+        </a>
+        <button
+          type="button"
+          class="icon-button"
+          data-bs-dismiss="offcanvas"
+          aria-label="Cerrar menú"
+        >
+          <i class="bi bi-x-lg" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="offcanvas-body">
+        <h2 class="sr-only" id="menuMovilTitulo">Menú de categorías</h2>
+        <button class="mobile-category" type="button" data-filter="todos">
+          <i class="bi bi-grid" aria-hidden="true"></i
+          ><span>Todo el universo</span
+          ><i class="bi bi-chevron-right" aria-hidden="true"></i>
+        </button>
+        <button class="mobile-category" type="button" data-filter="Tecnología">
+          <i class="bi bi-laptop" aria-hidden="true"></i><span>Tecnología</span
+          ><i class="bi bi-chevron-right" aria-hidden="true"></i>
+        </button>
+        <button class="mobile-category" type="button" data-filter="Oficina">
+          <i class="bi bi-briefcase" aria-hidden="true"></i><span>Oficina</span
+          ><i class="bi bi-chevron-right" aria-hidden="true"></i>
+        </button>
+        <button class="mobile-category" type="button" data-filter="Hogar">
+          <i class="bi bi-house" aria-hidden="true"></i><span>Hogar</span
+          ><i class="bi bi-chevron-right" aria-hidden="true"></i>
+        </button>
+        <button class="mobile-category" type="button" data-filter="ofertas">
+          <i class="bi bi-tag" aria-hidden="true"></i><span>Ofertas</span
+          ><i class="bi bi-chevron-right" aria-hidden="true"></i>
+        </button>
+        <button class="mobile-category" type="button" data-filter="favoritos">
+          <i class="bi bi-heart" aria-hidden="true"></i
+          ><span>Mis favoritos</span
+          ><i class="bi bi-chevron-right" aria-hidden="true"></i>
+        </button>
+      </div>
     </div>
 
-    <div class="offcanvas offcanvas-end bag-drawer" tabindex="-1" id="bolsa" aria-labelledby="bolsaTitulo">
-        <div class="offcanvas-header">
-            <h2 id="bolsaTitulo">Tu bolsa (<span id="bolsaCount">0</span>)</h2>
-            <button type="button" class="icon-button" data-bs-dismiss="offcanvas" aria-label="Cerrar bolsa">
-                <i class="bi bi-x-lg" aria-hidden="true"></i>
-            </button>
-        </div>
-        <div class="offcanvas-body">
-            <div id="bolsaContenido"></div>
-        </div>
+    <div
+      class="offcanvas offcanvas-end bag-drawer"
+      tabindex="-1"
+      id="bolsa"
+      aria-labelledby="bolsaTitulo"
+    >
+      <div class="offcanvas-header">
+        <h2 id="bolsaTitulo">Tu bolsa (<span id="bolsaCount">0</span>)</h2>
+        <button
+          type="button"
+          class="icon-button"
+          data-bs-dismiss="offcanvas"
+          aria-label="Cerrar bolsa"
+        >
+          <i class="bi bi-x-lg" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="offcanvas-body">
+        <div id="bolsaContenido"></div>
+      </div>
     </div>
 
-    <div class="modal fade product-modal" id="productoModal" tabindex="-1"
-        aria-labelledby="productoModalTitulo" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-                <button type="button" class="icon-button modal-close" data-bs-dismiss="modal"
-                    aria-label="Cerrar producto">
-                    <i class="bi bi-x-lg" aria-hidden="true"></i>
-                </button>
-                <div class="product-modal-grid" id="productoModalContenido"></div>
-            </div>
+    <div
+      class="modal fade product-modal"
+      id="productoModal"
+      tabindex="-1"
+      aria-labelledby="productoModalTitulo"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <button
+            type="button"
+            class="icon-button modal-close"
+            data-bs-dismiss="modal"
+            aria-label="Cerrar producto"
+          >
+            <i class="bi bi-x-lg" aria-hidden="true"></i>
+          </button>
+          <div class="product-modal-grid" id="productoModalContenido"></div>
         </div>
+      </div>
     </div>
 
-    <div class="modal fade" id="modalCheckout" tabindex="-1" aria-labelledby="checkoutTitulo" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content checkout-modal">
-                <span class="checkout-icon" aria-hidden="true"><i class="bi bi-check-lg"></i></span>
-                <h2 id="checkoutTitulo">Compra simulada</h2>
-                <p>Gracias por tu compra. Nuestro equipo se pondrá en contacto contigo.</p>
-                <button class="btn-primary" type="button" data-bs-dismiss="modal">Seguir explorando</button>
-            </div>
+    <div
+      class="modal fade"
+      id="modalCheckout"
+      tabindex="-1"
+      aria-labelledby="checkoutTitulo"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content checkout-modal">
+          <span class="checkout-icon" aria-hidden="true"
+            ><i class="bi bi-check-lg"></i
+          ></span>
+          <h2 id="checkoutTitulo">Compra simulada</h2>
+          <p>
+            Gracias por tu compra. Nuestro equipo se pondrá en contacto contigo.
+          </p>
+          <button class="btn-primary" type="button" data-bs-dismiss="modal">
+            Seguir explorando
+          </button>
         </div>
+      </div>
     </div>
 
-    <a href="https://wa.me/521XXXXXXXXXX?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20productos%20Milante"
-        class="whatsapp-float" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
-        <i class="bi bi-whatsapp" aria-hidden="true"></i>
+    <a
+      href="https://wa.me/521XXXXXXXXXX?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20productos%20Milante"
+      class="whatsapp-float"
+      target="_blank"
+      rel="noopener"
+      aria-label="Escríbenos por WhatsApp"
+    >
+      <i class="bi bi-whatsapp" aria-hidden="true"></i>
     </a>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="js/app.js"></script>
-</body>
-
+  </body>
 </html>
